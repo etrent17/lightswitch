@@ -1,6 +1,7 @@
 # Apex 3 LED diagnostic/controller
 
 This is a local-only Windows command-line utility for the SteelSeries Apex 3 (`VID_1038`, `PID_161A`). It uses the USB HID interface directly and does not contact SteelSeries, use accounts, or collect telemetry.
+Totally offline, totally functional and totally cool.
 
 ## Build on Windows
 
