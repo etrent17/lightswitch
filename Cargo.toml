@@ -1,0 +1,10 @@
+[package]
+name = "apex3-led"
+version = "0.1.0"
+edition = "2021"
+description = "Local-only diagnostic and RGB controller for the SteelSeries Apex 3"
+license = "MIT"
+
+[dependencies]
+hidapi = { version = "2.6.3", features = ["windows-native"] }
+
