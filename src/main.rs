@@ -82,27 +82,24 @@ fn parse_rgb(input: &str) -> Result<[u8; 3], Box<dyn Error>> {
     ])
 }
 
-fn color_packet(rgb: [u8; 3]) -> [u8; 32] {
-    let mut packet = [0u8; 32];
+fn color_packet(rgb: [u8; 3]) -> [u8; 33] {
+    let mut packet = [0u8; 33];
     packet[1] = 0x0b;
+
     for zone in 0..10 {
-        let offset = 2 + zone * 3;
+        let offset = 3 + zone * 3;
         packet[offset..offset + 3].copy_from_slice(&rgb);
     }
+
     packet
 }
 
-fn send_color(device: &HidDevice, packet: &[u8; 32]) -> Result<(), Box<dyn Error>> {
-    let output_written = device.write(packet)?;
+fn send_color(device: &HidDevice, packet: &[u8; 33]) -> Result<(), Box<dyn Error>> {
+    let written = device.write(packet)?;
 
-    if output_written != packet.len() && output_written != packet.len() + 1 {
-        return Err(format!(
-            "unexpected HID output length: sent {output_written} bytes"
-        )
-        .into());
+    if written != packet.len() && written != packet.len() + 1 {
+        return Err(format!("unexpected HID output length: sent {written} bytes").into());
     }
-
-    device.send_feature_report(packet)?;
 
     Ok(())
 }
@@ -139,6 +136,6 @@ mod tests {
         let packet = color_packet([0x12, 0x34, 0x56]);
         assert_eq!(packet[0], 0);
         assert_eq!(packet[1], 0x0b);
-        assert_eq!(&packet[2..32], &[0x12, 0x34, 0x56].repeat(10));
+        assert_eq!(&packet[3..33], &[0x12, 0x34, 0x56].repeat(10));
     }
 }
